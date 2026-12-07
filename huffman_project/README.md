@@ -24,5 +24,4 @@ python benchmark.py
 Frequency count O(n), heap tree O(k log k), canonical code assignment O(k log k), encoding O(B) where B is the number of output bits, decoding O(B) for bit-by-bit processing. Space O(n + k + output), where k <= 256. Fixed-length baseline measures *payload only* (not a serialized dictionary); gzip includes its real format overhead.
 
 ## Team contribution tracking
-
-Replace the placeholders in the PDF report with actual member names and describe contributions truthfully. Benchmarks use deterministic inputs but timings vary by machine; rerun to record your team's environment and discuss findings.
+All five team members share responsibility for algorithm design, implementation, testing, experimentation, and report writing. The assigned leadership roles help organize responsibilities and coordinate the successful completion of the project.
