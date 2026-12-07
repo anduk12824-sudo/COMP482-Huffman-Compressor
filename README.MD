@@ -36,5 +36,5 @@ Comparison between Huffman coding and gzip.
 
 Experimental testing and results documentation.
 
-Team Collaboration
+Team Collaboration:
 All five team members share responsibility for algorithm design, implementation, testing, experimentation, and report writing. The assigned leadership roles help organize responsibilities and coordinate the successful completion of the project.
