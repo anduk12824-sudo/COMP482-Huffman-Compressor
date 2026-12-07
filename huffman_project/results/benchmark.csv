@@ -1,0 +1,6 @@
+corpus,original_bytes,huffman_bytes,gzip_bytes,fixed_length_payload_bytes,alphabet_size,compress_median_ms,decompress_median_ms,huffman_ratio,round_trip_ok
+repeated_A,100000,12516,133,12500,1,10.175,14.384,0.12516,True
+english_like,100000,55903,373,62500,28,16.976,59.34,0.55903,True
+skewed_ABC,100000,14369,12546,25000,3,11.94,18.312,0.14369,True
+uniform_256,100000,100526,731,100000,256,18.036,95.28,1.00526,True
+random_bytes,100000,100526,100053,100000,256,18.176,97.298,1.00526,True
