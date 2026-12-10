@@ -1,0 +1,6 @@
+dataset,original_size,unique_symbols,bits_per_symbol,fixed_length_bits,fixed_length_bytes,huffman_bits,huffman_bytes,huffman_savings_percent,compression_ratio,original_savings_percent
+alice29.txt,152089,74,7,1064623,133078,701502,87688,34.11,0.5766,42.34
+cp.html,24603,86,7,172221,21528,129588,16199,24.75,0.6584,34.16
+fields.c,11150,90,7,78050,9757,56206,7026,27.99,0.6301,36.99
+lcet10.txt,426754,84,7,2987278,373410,2004513,250565,32.9,0.5871,41.29
+linux.log,2349686,96,7,16447802,2055976,12306828,1538354,25.18,0.6547,34.53

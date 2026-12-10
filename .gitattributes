@@ -1,0 +1,4 @@
+corpora/*.txt -text
+corpora/*.html -text
+corpora/*.c -text
+corpora/*.log -text
