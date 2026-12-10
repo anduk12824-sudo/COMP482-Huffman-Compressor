@@ -63,7 +63,7 @@ Canterbury Corpus maintainers recommend.
 These are produced by `make_corpora.py` so anyone can rebuild them exactly.
  
 ### S1. Highly skewed text — `skewed.txt`
-- **How made:** 100,000 characters chosen at random, 95% 'a' and 5% 'b', seed 42.
+- **How made:** 100,000 characters chosen at random, 80% 'a' and 20% 'b', seed 42.
 - **Why included:** Best case for Huffman. A very common character gets a very short code.
 - **Expectation:** Huffman far smaller than fixed-length.
  
