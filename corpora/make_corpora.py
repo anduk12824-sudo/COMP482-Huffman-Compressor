@@ -14,8 +14,11 @@ import random
 SEED = 42
 LENGTH = 100_000                                  # characters in skewed.txt and random.txt
 RANDOM_ALPHABET = "abcdefghijklmnopqrstuvwxyz "   # 26 lowercase letters + space
-SKEWED_SYMBOLS = ["a", "b"]
-SKEWED_WEIGHTS = [95, 5]                          # 95% 'a', 5% 'b'
+# Skewed: 'a' is 80% of the text; the other 26 symbols (b-z and space) share 20%.
+# Many distinct symbols means fixed-length needs 5 bits each, while Huffman can
+# give 'a' a 1-bit code -- this is the case where Huffman should clearly win.
+SKEWED_SYMBOLS = list(RANDOM_ALPHABET)            # same 27 symbols as random.txt
+SKEWED_WEIGHTS = [80] + [20 / 26] * 26            # 'a' first in the alphabet
 SINGLE_CHAR_LENGTH = 1_000
 TINY_TEXT = "hello"
 
@@ -26,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def write_file(name, text):
     """Write text to corpora/<name> as plain ASCII and print its size."""
     path = os.path.join(HERE, name)
+    # newline="" stops Windows from turning "\n" into "\r\n" and changing byte counts
     with open(path, "w", encoding="ascii", newline="") as f:
         f.write(text)
     print(f"{name:<18} {os.path.getsize(path):>8} bytes")
