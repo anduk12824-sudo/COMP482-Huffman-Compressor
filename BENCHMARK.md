@@ -69,6 +69,20 @@ Actual compressed file sizes, compression times,
 decompression times, and lossless recovery verification
 will require integration with the Huffman compressor.
 
-The current results cover the five real-world datasets.
-Synthetic datasets and edge cases will be included
-when they become available.
+The current benchmark covers ten datasets:
+
+- Five real-world corpora
+- Two synthetic corpora
+- Three edge-case files
+
+Empty files have undefined compression ratios and
+percentage savings. These values are left blank in
+the CSV file.
+
+Fixed-length encoding uses ceil(log2(k)) bits per
+symbol, where k is the number of unique symbols.
+Single-symbol files use one bit per symbol.
+
+Both theoretical encoding sizes exclude metadata
+and headers. Payload sizes in bytes are rounded
+up to the nearest whole byte.

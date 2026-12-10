@@ -58,7 +58,7 @@ def analyze_file(file_path):
     if fixed_length_bits > 0:
         huffman_savings = (1 - huffman_bits / fixed_length_bits) * 100
     else:
-        huffman_savings = 0
+        huffman_savings = None
 
     if original_size > 0:
         compression_ratio = huffman_bytes / original_size
@@ -76,7 +76,7 @@ def analyze_file(file_path):
         "fixed_length_bytes": fixed_length_bytes,
         "huffman_bits": huffman_bits,
         "huffman_bytes": huffman_bytes,
-        "huffman_savings_percent": round(huffman_savings, 2),
+        "huffman_savings_percent": round(huffman_savings, 2) if huffman_savings is not None else None,
         "compression_ratio": round(compression_ratio, 4) if compression_ratio is not None else None,
         "original_savings_percent": round(original_savings, 2) if original_savings is not None else None
     }
@@ -117,7 +117,12 @@ def save_results(results):
 
 def generate_graphs(results):
     datasets = [result["dataset"] for result in results]
-    savings = [result["huffman_savings_percent"] for result in results]
+    savings = [
+        result["huffman_savings_percent"]
+        if result["huffman_savings_percent"] is not None
+        else float("nan")
+        for result in results
+    ]
 
     plt.figure(figsize=(10, 6))
     plt.bar(datasets, savings, color="steelblue")
@@ -126,9 +131,13 @@ def generate_graphs(results):
     plt.xlabel("Dataset")
     plt.ylabel("Payload Savings (%)")
     plt.ylim(0, 100)
+    plt.xticks(rotation=30, ha="right")
 
     for i, value in enumerate(savings):
-        plt.text(i, value + 1, f"{value:.2f}%", ha="center")
+        if math.isfinite(value):
+            plt.text(i, value + 1, f"{value:.2f}%", ha="center")
+        else:
+            plt.text(i, 1, "N/A", ha="center")
 
     plt.tight_layout()
     plt.savefig(RESULTS_DIR / "huffman_savings.png", dpi=300)
@@ -156,9 +165,9 @@ def generate_graphs(results):
 
     plt.title("File Size Comparison")
     plt.xlabel("Dataset")
-    plt.ylabel("Size (Bytes)")
+    plt.ylabel("Size (Bytes, Symmetric Log Scale)")
     plt.xticks(x, datasets, rotation=30, ha="right")
-    plt.yscale("log")
+    plt.yscale("symlog", linthresh=1)
     plt.legend()
 
     plt.tight_layout()
@@ -209,7 +218,10 @@ def main():
         print(f"Bits per symbol: {result['bits_per_symbol']}")
         print(f"Fixed-length size: {result['fixed_length_bytes']} bytes")
         print(f"Huffman payload size: {result['huffman_bytes']} bytes")
-        print(f"Huffman savings: {result['huffman_savings_percent']}%")
+        if result["huffman_savings_percent"] is not None:
+            print(f"Huffman savings: {result['huffman_savings_percent']}%")
+        else:
+            print("Huffman savings: N/A")
 
     save_results(results)
     generate_graphs(results)
