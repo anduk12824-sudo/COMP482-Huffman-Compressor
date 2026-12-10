@@ -1,6 +1,6 @@
-# Copora 
+# Corpora 
 
-This file holds the test files used to evaluate our Huffman compressor against fixed-length
+This folder holds the test files used to evaluate our Huffman compressor against fixed-length
 coding and gzip. Each file is listed below with its source and the reason it was 
 included. 
 
@@ -11,16 +11,16 @@ Canterbury Corpus maintainers recommend.
  
 | # | Corpus | File | Source | Size (bytes) |
 |---|--------|------|--------|--------------|
-| 1 | English prose | `alice29.txt` | Canterbury Corpus | [TBD] |
-| 2 | Technical writing | `lcet10.txt` | Canterbury Corpus | [TBD] |
-| 3 | C source code | `fields.c` | Canterbury Corpus | [TBD] |
-| 4 | HTML markup | `cp.html` | Canterbury Corpus | [TBD] |
-| 5 | Real system log | `[TBD]` | ___ | [TBD] |
-| S1 | Highly skewed text | `skewed.txt` | Generated | [TBD] |
-| S2 | Uniform random text | `random.txt` | Generated (fixed seed) | [TBD] |
+| 1 | English prose | `alice29.txt` | Canterbury Corpus | 152089 |
+| 2 | Technical writing | `lcet10.txt` | Canterbury Corpus | 426754 |
+| 3 | C source code | `fields.c` | Canterbury Corpus | 11150 |
+| 4 | HTML markup | `cp.html` | Canterbury Corpus | 24603 |
+| 5 | Real system log | `linux.log` | Loghub (Linux dataset) | 2349686 |
+| S1 | Highly skewed text | `skewed.txt` | Generated | 100000 |
+| S2 | Uniform random text | `random.txt` | Generated (fixed seed) | 100000 |
 | E1 | Empty file | `empty.txt` | Generated | 0 |
-| E2 | Single repeated character | `single_char.txt` | Generated | [TBD] |
-| E3 | Tiny file | `tiny.txt` | Generated | [TBD] |
+| E2 | Single repeated character | `single_char.txt` | Generated | 1000 |
+| E3 | Tiny file | `tiny.txt` | Generated | 5 |
  
 ## Real-world corpora
  
@@ -52,9 +52,9 @@ Canterbury Corpus maintainers recommend.
 - **Expectation:** A large gap between Huffman and gzip, because the repetition is
   mostly whole strings, not single characters.
  
-### 5. Real system log — `[TBD]`
-- **Source:**  ([TBD: which dataset and file])
-- **Why included:** ____
+### 5. Real system log — `linux.log`
+- **Source:**  Loghub (linux dataset) https://zenodo.org/records/8196385/files/Linux.tar.gz?download=1
+- **Why included:** This is the use case that motivated the project: storing large volumes of text logs. Logs repeat timestamps, severity labels, and messages. 
 - **Expectation:** Strong savings over fixed-length. gzip should do best here
   because log lines repeat long substrings.
  
@@ -63,12 +63,12 @@ Canterbury Corpus maintainers recommend.
 These are produced by `make_corpora.py` so anyone can rebuild them exactly.
  
 ### S1. Highly skewed text — `skewed.txt`
-- **How made:** [TBD: e.g. 95% one character, 5% a second character], [TBD] characters long, seed [TBD].
+- **How made:** 100,000 characters chosen at random, 95% 'a' and 5% 'b', seed 42.
 - **Why included:** Best case for Huffman. A very common character gets a very short code.
 - **Expectation:** Huffman far smaller than fixed-length.
  
 ### S2. Uniform random text — `random.txt`
-- **How made:** Letters and spaces chosen uniformly at random, [TBD] characters long, seed [TBD].
+- **How made:** 100,000 characters chosen uniformly at random from the 26 lowercase letters plus space, seed 42.
 - **Why included:** Worst case for Huffman. When every symbol is about equally
   common, variable-length codes have nothing to exploit.
 - **Expectation:** Huffman close to fixed-length. Once header overhead is counted,
@@ -81,8 +81,14 @@ These are produced by `make_corpora.py` so anyone can rebuild them exactly.
 | `empty.txt` | Nothing (0 bytes) | Compressor and decompressor handle empty input without crashing |
 | `single_char.txt` | One character repeated, e.g. `aaaa...` | Only one distinct symbol (k = 1), which needs special handling in both Huffman and fixed-length |
 | `tiny.txt` | A few bytes | Header overhead can make the "compressed" file larger than the original |
- 
+
+## How to reproduce 
+1. Download alice29.txt, lcet10.txt, fields.c and cp.html from the Canterbury Corpus
+   (https://corpus.canterbury.ac.nz/) and place them in this folder.
+2. From this folder, run: python make_corpora.py
+   (Generated with Python 3.15.3.)
+   
 ## Sources and licenses
- 
 - **Canterbury Corpus.** University of Canterbury, New Zealand. Created in 1997 as a
   benchmark for lossless compression.
+- **Loghub.** J. Zhu, S. He, P. He, J. Liu, M. R. Lyu, "Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics,"     ISSRE 2023.
