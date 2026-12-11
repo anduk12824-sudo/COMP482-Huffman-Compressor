@@ -1,0 +1,11 @@
+file,original_bytes,huf_bytes,huf_ratio,lossless,compress_seconds,decompress_seconds
+alice29.txt,152089,89740,0.5900,True,0.0425,0.0287
+cp.html,24603,18251,0.7418,True,0.0071,0.0053
+empty.txt,0,2052,n/a,True,0.0001,0.0001
+fields.c,11150,9078,0.8142,True,0.0032,0.0023
+lcet10.txt,426754,252617,0.5919,True,0.1125,0.0804
+linux.log,2349686,1540406,0.6556,True,0.6764,0.4947
+random.txt,100000,62186,0.6219,True,0.0270,0.0195
+single_char.txt,1000,2177,2.1770,True,0.0003,0.0001
+skewed.txt,100000,26456,0.2646,True,0.0129,0.0090
+tiny.txt,5,2054,410.8000,True,0.0002,0.0001
