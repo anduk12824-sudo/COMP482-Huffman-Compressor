@@ -29,3 +29,9 @@ env/
 # Add the compressor's real output extension here once Alexander picks one.
 *.tmp
 tmp/
+
+# ---- Temporary benchmark output ----
+# Compressed/decompressed files created while testing
+*.huf
+*.tmp
+tmp/
